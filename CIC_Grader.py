@@ -16,8 +16,8 @@ GRADING SYSTEM
 40 - 44  = E
 0 - 39   = F
 
-6. Display the student's name, total score,
-   average score and grade
+Students have a maximum of 3 attempts
+to enter each score correctly.
 """
 
 print("=" * 55)
@@ -25,21 +25,58 @@ print("      WELCOME TO CLINTONEL INNOVATION CENTER")
 print("             STUDENT GRADE CALCULATOR")
 print("=" * 55)
 
+
+# Function to collect a valid score
+def get_score(subject):
+    attempts = 0
+
+    while attempts < 3:
+        try:
+            score = float(input(f"Enter {subject} Score: "))
+
+            if score >= 0 and score <= 100:
+                return score
+            else:
+                attempts += 1
+                remaining = 3 - attempts
+
+                if remaining > 0:
+                    print(f"Invalid score! Score must be between 0 and 100.")
+                    print(f"You have {remaining} attempt(s) remaining.\n")
+
+        except ValueError:
+            attempts += 1
+            remaining = 3 - attempts
+
+            if remaining > 0:
+                print("Invalid input! Please enter a number.")
+                print(f"You have {remaining} attempt(s) remaining.\n")
+
+    print(f"\nToo many invalid attempts for {subject}.")
+    print("Program terminated.")
+    exit()
+
+
 # Accept student's name
 student_name = input("\nEnter Student Name: ")
 
 print(f"\nHello, {student_name}! Please enter your scores below.")
+print("Note: You have only 3 attempts for each subject.\n")
+
 
 # Accept scores
-english = float(input("Enter English Score: "))
-maths = float(input("Enter Mathematics Score: "))
-computer_science = float(input("Enter Computer Science Score: "))
+english = get_score("English")
+maths = get_score("Mathematics")
+computer_science = get_score("Computer Science")
+
 
 # Calculate total score
 total_score = english + maths + computer_science
 
+
 # Calculate average score
 average_score = total_score / 3
+
 
 # Determine the grade
 if average_score >= 70 and average_score <= 100:
@@ -57,6 +94,7 @@ elif average_score >= 0 and average_score < 40:
 else:
     grade = "Invalid"
 
+
 # Display result
 print("\n" + "=" * 55)
 print("                 STUDENT RESULT")
@@ -68,6 +106,7 @@ print(f"Average Score: {average_score:.2f}")
 print(f"Grade: {grade}")
 
 print("-" * 55)
+
 
 # Personalized response
 if grade == "A":
@@ -82,8 +121,6 @@ elif grade == "E":
     print(f"{student_name}, you need to put in more effort. Don't give up! 💪")
 elif grade == "F":
     print(f"Don't give up, {student_name}. Study harder and come back stronger! 📚")
-else:
-    print(f"Sorry, {student_name}. Please enter valid scores.")
 
 print("=" * 55)
 print("Thank you for using the Clintonel Grade Calculator!")

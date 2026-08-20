@@ -9,6 +9,8 @@ A simple command-line Python program from Clintonel Innovation Center that calcu
 - Calculates the total and average scores.
 - Assigns a grade using the configured grading scale.
 - Displays a personalized performance message.
+- Allows a maximum of three attempts for each score.
+- Rejects non-numeric scores and scores outside the `0-100` range.
 
 ## Requirements
 
@@ -32,6 +34,8 @@ The program uses only Python's standard library, so no additional packages are r
    ```
 
 3. Enter the requested student name and scores when prompted.
+
+Each subject score has a maximum of three attempts. The program closes if all three attempts are invalid.
 
 ## Grading Scale
 
@@ -71,5 +75,6 @@ CPN/
 ## Notes
 
 - Scores must be entered as numbers, including decimals when needed.
-- The current program reports `Invalid` when the calculated average is below 0 or above 100.
-- Non-numeric input raises a Python `ValueError`; input validation is not currently implemented.
+- Scores must be between `0` and `100`.
+- Invalid entries display an error message and the number of remaining attempts.
+- The student name is currently accepted as entered, including a blank name.
